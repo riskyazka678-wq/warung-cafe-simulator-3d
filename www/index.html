@@ -8,20 +8,58 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-  <div id="hud-top">
-    <div class="stat">💰 Rp <span id="money">50000</span></div>
-    <div class="stat">⭐ Lv <span id="level">1</span></div>
-    <div class="stat">☕ <span id="served">0</span></div>
+  <div id="hud-tl">
+    <div class="box clock-box">
+      <div id="clock">08.00</div>
+      <div id="day">JUMAT, 17 JAN</div>
+      <div class="loc">WARUNG & JALAN</div>
+    </div>
+    <div class="box stats-box">
+      <div class="lbl">REPUTASI WARUNG</div>
+      <div id="stars">★★☆</div>
+      <div class="lbl">ENERGI <span id="energy-txt">100%</span></div>
+      <div class="bar"><div id="energy-bar"></div></div>
+    </div>
   </div>
-  <div id="order-box">
-    <div id="order-text">Menunggu pelanggan...</div>
-    <div id="order-timer-bar"><div id="order-timer"></div></div>
+
+  <div id="hud-tr">
+    <div class="money-pill">Rp <span id="money">50.000</span></div>
+    <div class="side-panel">
+      <div class="sp-title">KERJA SAMPINGAN</div>
+      <button class="sp-btn" onclick="doSideJob('sembako')">Bagi sembako Pak RT (+Rp 25.000)</button>
+      <button class="sp-btn" onclick="doSideJob('antar')">Antar kopi Kang Asep (+Rp 15.000)</button>
+      <button class="sp-btn rest" onclick="restPlayer()">Istirahat (+50% Energi)</button>
+    </div>
   </div>
-  <div id="hud-bottom">
-    <div id="menu-buttons"></div>
-    <button id="btn-upgrade" onclick="upgradeCafe()">⬆ Upgrade Cafe (Rp <span id="upg-cost">100000</span>)</button>
+
+  <div id="mission-box">◆ MISI: <span id="mission-txt">Jalan ke depan Warung lalu masuk!</span></div>
+  <div id="warn-banner">⚠️ AWAS MOTOR DARI KANAN!</div>
+
+  <div id="joy-zone"><div id="joy-knob"></div></div>
+
+  <div id="btn-group">
+    <button id="btn-sprint" ontouchstart="setSprint(true)" ontouchend="setSprint(false)" onmousedown="setSprint(true)" onmouseup="setSprint(false)">🏃 Lari</button>
+    <button id="btn-enter" onclick="toggleWarung(true)">🏪 Masuk Warung</button>
   </div>
-  <script src="js/data.js"></script>
+
+  <div id="warung-modal" class="hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>☕ DALAM WARUNG CAFE (Lv <span id="lv">1</span>)</span>
+        <button class="close-btn" onclick="toggleWarung(false)">Keluar ✕</button>
+      </div>
+      <div id="order-box">Pelanggan pesan: <b id="order-name">-</b></div>
+      <div class="menu-grid">
+        <button onclick="serve('kopi')">☕ Kopi Hitam<br>Rp 10.000</button>
+        <button onclick="serve('susu')">🧋 Es Kopi Susu<br>Rp 18.000</button>
+        <button onclick="serve('teh')">🍵 Teh Tarik<br>Rp 12.000</button>
+        <button onclick="serve('roti')">🍞 Roti Bakar<br>Rp 15.000</button>
+      </div>
+      <button id="btn-upg" onclick="upgradeWarung()">⬆ Upgrade Warung (Rp <span id="upg-cost">100.000</span>)</button>
+    </div>
+  </div>
+
+  <script src="js/world.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>
