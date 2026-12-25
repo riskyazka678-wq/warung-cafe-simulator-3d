@@ -22,7 +22,7 @@ jobs:
         run: |
           cd android
           ./gradlew bundleRelease \
-            -Pandroid.injected.signing.store.file=warungcafe.keystore \
+            -Pandroid.injected.signing.store.file=$(find $GITHUB_WORKSPACE -name warungcafe.keystore | head -n 1) \
             -Pandroid.injected.signing.store.password=${{ secrets.KEY_PASS }} \
             -Pandroid.injected.signing.key.alias=warungkey \
             -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASS }}
