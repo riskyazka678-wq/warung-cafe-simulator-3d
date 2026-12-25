@@ -12,10 +12,10 @@
     <div class="box clock-box">
       <div id="clock">08.00</div>
       <div id="day">JUMAT, 17 JAN</div>
-      <div class="loc">WARUNG & JALAN</div>
+      <div class="loc">WARUNG CAFE 3D</div>
     </div>
     <div class="box stats-box">
-      <div class="lbl">REPUTASI WARUNG</div>
+      <div class="lbl">REPUTASI CAFE</div>
       <div id="stars">★★☆</div>
       <div class="lbl">ENERGI <span id="energy-txt">100%</span></div>
       <div class="bar"><div id="energy-bar"></div></div>
@@ -26,8 +26,8 @@
     <div class="money-pill">Rp <span id="money">50.000</span></div>
     <div class="side-panel">
       <div class="sp-title">KERJA SAMPINGAN</div>
-      <button class="sp-btn" onclick="doSideJob('sembako')">Bagi sembako Pak RT (+Rp 25.000)</button>
-      <button class="sp-btn" onclick="doSideJob('antar')">Antar kopi Kang Asep (+Rp 15.000)</button>
+      <button class="sp-btn" onclick="doSideJob('sembako')">Antar Es Kopi Susu (+Rp 25.000)</button>
+      <button class="sp-btn" onclick="doSideJob('antar')">Sebar Brosur Cafe (+Rp 15.000)</button>
       <button class="sp-btn rest" onclick="restPlayer()">Istirahat (+50% Energi)</button>
     </div>
   </div>
@@ -39,7 +39,7 @@
 
   <div id="btn-group">
     <button id="btn-sprint" ontouchstart="setSprint(true)" ontouchend="setSprint(false)" onmousedown="setSprint(true)" onmouseup="setSprint(false)">🏃 Lari</button>
-    <button id="btn-enter" onclick="toggleWarung(true)">🏪 Masuk Warung</button>
+    <button id="btn-enter" onclick="toggleWarung(true)">🏪 Masuk Cafe</button>
   </div>
 
   <div id="warung-modal" class="hidden">

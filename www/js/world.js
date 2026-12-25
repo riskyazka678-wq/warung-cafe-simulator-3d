@@ -1,11 +1,12 @@
 function buildWorld(scene) {
-  const mat = (c) => new THREE.MeshStandardMaterial({ color: c });
+  const mat = (c, opts = {}) => new THREE.MeshStandardMaterial({ color: c, ...opts });
   const box = (w, h, d, c, x, y, z) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c));
     m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
     scene.add(m); return m;
   };
 
+  // Tanah, Jalan Aspal, Zebra Cross & Trotoar
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), mat(0x5a7d4c));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
@@ -13,29 +14,53 @@ function buildWorld(scene) {
   for (let x = -28; x <= 28; x += 4) box(2, 0.08, 0.2, 0xeeeeee, x, 0.05, 5.5);
   for (let z = 2.6; z <= 8.4; z += 1.1) box(3.2, 0.08, 0.55, 0xffffff, -5.5, 0.05, z);
 
-  box(70, 0.18, 4.2, 0xd8c8b4, 0, 0.09, -0.1);
+  box(70, 0.18, 4.4, 0xcab8a2, 0, 0.09, -0.2);
   for (let x = -30; x <= 30; x += 1.2) {
     box(1.18, 0.22, 0.4, Math.floor(x / 1.2) % 2 === 0 ? 0x1a1a1a : 0xf5f5f5, x, 0.11, 1.9);
   }
 
-  box(9, 4.2, 5.5, 0xf2dec2, 0, 2.1, -5.0);
-  const awning = box(9.6, 0.25, 2.2, 0xb85d2b, 0, 3.6, -1.6);
-  awning.rotation.x = 0.25;
-  box(4.8, 1.6, 1.0, 0x8d5524, 0, 0.8, -2.0);
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.0, 0.9), new THREE.MeshStandardMaterial({ color: 0xaad8e6, transparent: true, opacity: 0.45 }));
-  glass.position.set(0, 1.8, -2.0); scene.add(glass);
-  [-1.6, -0.8, 0, 0.8, 1.6].forEach((x, i) => box(0.45, 0.5, 0.45, [0xe74c3c, 0xf1c40f, 0x2ecc71, 0xe67e22, 0x9b59b6][i], x, 1.65, -2.0));
-  for (let i = 0; i < 3; i++) {
-    const gas = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.7, 10), mat(0x6ab04c));
-    gas.position.set(3.8 + i * 0.65, 0.5, -1.8); gas.castShadow = true; scene.add(gas);
+  // Bangunan Warung Cafe (Dinding kayu hangat & atap kanopi kopi)
+  box(9.6, 4.4, 5.5, 0x4e342e, 0, 2.2, -5.2);
+  box(9.8, 0.8, 0.3, 0x2b1d17, 0, 4.0, -2.35); // Papan nama atas cafe
+  const awning = box(10.0, 0.22, 2.3, 0x8d4925, 0, 3.45, -1.5);
+  awning.rotation.x = 0.22;
+
+  // Lampu hias kafe menyala hangat
+  for (let x = -4; x <= 4; x += 1.6) {
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), mat(0xffe082, { emissive: 0xffb300 }));
+    bulb.position.set(x, 3.15, -0.6); scene.add(bulb);
   }
 
-  [-6.5, 6.8].forEach(x => {
-    box(0.5, 1.8, 0.5, 0x5c3a21, x, 0.9, -2.5);
-    const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(1.4), mat(0x2d6a4f));
-    leaf.position.set(x, 2.5, -2.5); leaf.castShadow = true; scene.add(leaf);
+  // Barista Counter, Mesin Espresso & Etalase Pastry
+  box(5.4, 1.2, 1.1, 0x6d4c41, -0.8, 0.6, -2.1);
+  box(0.9, 0.7, 0.6, 0x37474f, -2.2, 1.55, -2.1); // Mesin Espresso
+  box(0.5, 0.4, 0.4, 0xb0bec5, -1.1, 1.4, -2.1);  // Grinder Kopi
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.8, 0.85), mat(0xcceeff, { transparent: true, opacity: 0.4 }));
+  glass.position.set(0.5, 1.6, -2.1); scene.add(glass);
+  box(0.45, 0.22, 0.35, 0xd4a373, 0.1, 1.35, -2.1); // Roti Bakar
+  box(0.45, 0.22, 0.35, 0xe67e22, 0.9, 1.35, -2.1); // Croissant
+
+  // Area Nongkrong Outdoor (2 Meja Bundar + Kursi + Payung Cafe)
+  [3.6, 6.2].forEach(tx => {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.7, 8), mat(0x3e2723));
+    pole.position.set(tx, 1.35, -1.4); scene.add(pole);
+    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.1, 12), mat(0xa1887f));
+    tbl.position.set(tx, 0.9, -1.4); tbl.castShadow = true; scene.add(tbl);
+    const umb = new THREE.Mesh(new THREE.ConeGeometry(1.35, 0.55, 8), mat(0xd87a38));
+    umb.position.set(tx, 2.75, -1.4); umb.castShadow = true; scene.add(umb);
+    // Kursi kiri & kanan meja
+    box(0.45, 0.5, 0.45, 0x5d4037, tx - 0.9, 0.25, -1.4);
+    box(0.45, 0.5, 0.45, 0x5d4037, tx + 0.9, 0.25, -1.4);
   });
 
+  // Tanaman Hias Pot Samping Cafe
+  [-6.2, 8.2].forEach(x => {
+    box(0.8, 0.7, 0.8, 0x8d5524, x, 0.35, -2.2);
+    const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95), mat(0x2d6a4f));
+    leaf.position.set(x, 1.3, -2.2); leaf.castShadow = true; scene.add(leaf);
+  });
+
+  // Motor lewat di jalan
   const moto = new THREE.Group();
   const mBody = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 0.6), mat(0xc0392b)); mBody.position.y = 0.6;
   const mRider = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.0, 0.6), mat(0x2c3e50)); mRider.position.set(0.1, 1.3, 0);
