@@ -1,0 +1,6 @@
+{
+  "appId": "com.warungcafe.sim3d",
+  "appName": "Warung Cafe Simulator 3D",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
