@@ -38,12 +38,14 @@ jobs:
 
       - name: Build Signed AAB
         run: |
+          ALIAS=$(keytool -list -keystore $GITHUB_WORKSPACE/warungcafe.keystore -storepass "${{ secrets.KEY_PASS }}" | grep PrivateKeyEntry | cut -d',' -f1)
+          echo "Menggunakan alias: $ALIAS"
           cd android
           ./gradlew bundleRelease \
             -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/warungcafe.keystore \
-            -Pandroid.injected.signing.store.password=${{ secrets.KEY_PASS }} \
-            -Pandroid.injected.signing.key.alias=warungcafe \
-            -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASS }}
+            -Pandroid.injected.signing.store.password="${{ secrets.KEY_PASS }}" \
+            -Pandroid.injected.signing.key.alias="$ALIAS" \
+            -Pandroid.injected.signing.key.password="${{ secrets.KEY_PASS }}"
 
       - name: Upload APK & AAB
         uses: actions/upload-artifact@v4
