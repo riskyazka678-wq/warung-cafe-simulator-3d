@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Warung Cafe Simulator 3D</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="hud-top">
+    <div class="stat">💰 Rp <span id="money">50000</span></div>
+    <div class="stat">⭐ Lv <span id="level">1</span></div>
+    <div class="stat">☕ <span id="served">0</span></div>
+  </div>
+  <div id="order-box">
+    <div id="order-text">Menunggu pelanggan...</div>
+    <div id="order-timer-bar"><div id="order-timer"></div></div>
+  </div>
+  <div id="hud-bottom">
+    <div id="menu-buttons"></div>
+    <button id="btn-upgrade" onclick="upgradeCafe()">⬆ Upgrade Cafe (Rp <span id="upg-cost">100000</span>)</button>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
