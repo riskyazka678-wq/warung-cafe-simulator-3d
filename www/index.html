@@ -8,58 +8,137 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
+  <!-- Intro Logo + Split Screen -->
+  <div id="splash">
+    <div class="split-half top"></div>
+    <div class="split-half bottom"></div>
+    <div id="splash-center">
+      <img src="logo.png" alt="Logo">
+      <div class="sp-name">WARUNG CAFE SIMULATOR 3D</div>
+      <div class="sp-load">Memuat Dunia 3D...</div>
+    </div>
+  </div>
+  <div id="crash-flash"></div>
+  <div id="soundbox-toast">🔊 <b>QRIS SOUNDBOX:</b> <span id="sb-text"></span></div>
+
+  <!-- HUD Atas -->
   <div id="hud-tl">
-    <div class="box clock-box">
-      <div id="clock">08.00</div>
-      <div id="day">JUMAT, 17 JAN</div>
+    <div class="box">
+      <div id="clock">07.00</div>
+      <div id="day">HARI 1 • PAGI</div>
       <div class="loc">WARUNG CAFE 3D</div>
     </div>
-    <div class="box stats-box">
+    <div class="box">
       <div class="lbl">REPUTASI CAFE</div>
-      <div id="stars">★★☆</div>
+      <div id="stars">★★☆☆☆</div>
       <div class="lbl">ENERGI <span id="energy-txt">100%</span></div>
       <div class="bar"><div id="energy-bar"></div></div>
     </div>
+    <button id="btn-hp" onclick="openHP()">📱<br>HP</button>
   </div>
 
   <div id="hud-tr">
-    <div class="money-pill">Rp <span id="money">50.000</span></div>
+    <div class="money-pill">💵 Rp <span id="money">50.000</span></div>
+    <div class="qris-pill">📲 QRIS: Rp <span id="qris-hud">0</span></div>
     <div class="side-panel">
-      <div class="sp-title">KERJA SAMPINGAN</div>
-      <button class="sp-btn" onclick="doSideJob('sembako')">Antar Es Kopi Susu (+Rp 25.000)</button>
-      <button class="sp-btn" onclick="doSideJob('antar')">Sebar Brosur Cafe (+Rp 15.000)</button>
-      <button class="sp-btn rest" onclick="restPlayer()">Istirahat (+50% Energi)</button>
+      <div class="sp-title">AKTIVITAS</div>
+      <button class="sp-btn" onclick="doSideJob()">🛵 Antar Kopi (+Rp 20.000)</button>
+      <button class="sp-btn night" onclick="openSleepModal()">🏠 Pulang & Tidur</button>
     </div>
   </div>
 
-  <div id="mission-box">◆ MISI: <span id="mission-txt">Jalan ke depan Warung lalu masuk!</span></div>
-  <div id="warn-banner">⚠️ AWAS MOTOR DARI KANAN!</div>
+  <div id="mission-box">◆ <span id="mission-txt">Buka Cafe & layani pesanan kopi!</span></div>
+  <div id="warn-banner">⚠️ AWAS KENDARAAN DARI KANAN!</div>
 
   <div id="joy-zone"><div id="joy-knob"></div></div>
-
   <div id="btn-group">
-    <button id="btn-sprint" ontouchstart="setSprint(true)" ontouchend="setSprint(false)" onmousedown="setSprint(true)" onmouseup="setSprint(false)">🏃 Lari</button>
-    <button id="btn-enter" onclick="toggleWarung(true)">🏪 Masuk Cafe</button>
+    <button id="btn-sprint" ontouchstart="setSprint(true)" ontouchend="setSprint(false)">🏃 Lari</button>
+    <button id="btn-enter" onclick="toggleCafe(true)">☕ Masuk Cafe</button>
   </div>
 
-  <div id="warung-modal" class="hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <span>☕ DALAM WARUNG CAFE (Lv <span id="lv">1</span>)</span>
-        <button class="close-btn" onclick="toggleWarung(false)">Keluar ✕</button>
+  <!-- Modal Rak Warung Cafe -->
+  <div id="cafe-modal" class="modal hidden">
+    <div class="cafe-board">
+      <div class="cb-head">
+        <span>☕ WARUNG CAFE (Lv <span id="lv">1</span>)</span>
+        <div>
+          <button class="upg-mini" onclick="upgradeCafe()">⬆ Upgrade (Rp <span id="upg-cost">100.000</span>)</button>
+          <button class="close-btn" onclick="toggleCafe(false)">Keluar ✕</button>
+        </div>
       </div>
-      <div id="order-box">Pelanggan pesan: <b id="order-name">-</b></div>
-      <div class="menu-grid">
-        <button onclick="serve('kopi')">☕ Kopi Hitam<br>Rp 10.000</button>
-        <button onclick="serve('susu')">🧋 Es Kopi Susu<br>Rp 18.000</button>
-        <button onclick="serve('teh')">🍵 Teh Tarik<br>Rp 12.000</button>
-        <button onclick="serve('roti')">🍞 Roti Bakar<br>Rp 15.000</button>
+      <div class="cb-cols">
+        <div class="shelf">
+          <div class="sh-title">KOPI & MINUMAN</div>
+          <div class="sh-grid" id="shelf-drink"></div>
+        </div>
+        <div class="order-col">
+          <div class="note-paper">
+            <div class="np-title">📋 PESANAN (<span id="pay-type">QRIS</span>)</div>
+            <div id="order-list"></div>
+          </div>
+          <div class="cust-bubble" id="cust-msg">Pelanggan: "Punten Kak, pesan kopi sesuai catatan ya!"</div>
+        </div>
+        <div class="shelf">
+          <div class="sh-title">PASTRY & CAMILAN</div>
+          <div class="sh-grid" id="shelf-food"></div>
+        </div>
       </div>
-      <button id="btn-upg" onclick="upgradeWarung()">⬆ Upgrade Warung (Rp <span id="upg-cost">100.000</span>)</button>
+    </div>
+  </div>
+
+  <!-- Modal HP (Neobank, DANA, GoPay, OVO) -->
+  <div id="hp-modal" class="modal hidden">
+    <div class="phone-frame">
+      <div class="phone-bar">
+        <span id="hp-time">07.00</span>
+        <button class="hp-close" onclick="closeHP()">✕ Tutup</button>
+      </div>
+      <div id="hp-home">
+        <div class="qris-card">
+          <div class="qc-lbl">SALDO LAYANAN (QRIS CAFE)</div>
+          <div class="qc-val">Rp <span id="hp-qris">0</span></div>
+          <button class="qc-test" onclick="playQrisSoundbox(25000)">🔊 Tes Soundbox</button>
+        </div>
+        <div class="app-grid">
+          <button class="app-icon neo" onclick="openApp('neobank')"><span>🏦</span>Neobank</button>
+          <button class="app-icon dana" onclick="openApp('dana')"><span>💙</span>DANA</button>
+          <button class="app-icon gopay" onclick="openApp('gopay')"><span>💚</span>GoPay</button>
+          <button class="app-icon ovo" onclick="openApp('ovo')"><span>💜</span>OVO</button>
+        </div>
+      </div>
+      <div id="hp-app" class="hidden">
+        <button class="hp-back" onclick="backToHome()">← Kembali</button>
+        <div class="app-header" id="app-title">DANA</div>
+        <div class="app-bal-box">
+          <div class="ab-lbl">Saldo Tersimpan</div>
+          <div class="ab-val">Rp <span id="app-bal">0</span></div>
+        </div>
+        <button class="trf-btn" onclick="transferQrisToApp()">⬇ Pindahkan Semua Saldo Layanan ke Sini</button>
+        <button class="trf-btn cash" onclick="withdrawToCash()">💵 Tarik Semua ke Uang Tunai</button>
+        <div id="hp-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Rumah Sakit & Tidur -->
+  <div id="rs-modal" class="modal hidden">
+    <div class="popup-card rs">
+      <h2>🚑 KAMU MASUK RUMAH SAKIT!</h2>
+      <p>Kamu tertabrak kendaraan di jalan raya. Biaya pengobatan <b>Rp 15.000</b>.</p>
+      <button onclick="leaveHospital()">Keluar Rumah Sakit</button>
+    </div>
+  </div>
+  <div id="sleep-modal" class="modal hidden">
+    <div class="popup-card sleep">
+      <h2>🌙 SUDAH MALAM — PULANG KE RUMAH</h2>
+      <p>Istirahat di rumah untuk memulihkan <b>100% Energi</b> dan lanjut ke esok pagi.</p>
+      <button onclick="sleepNow()">😴 Tidur Sekarang</button>
+      <button class="sec" onclick="document.getElementById('sleep-modal').classList.add('hidden')">Nanti Dulu</button>
     </div>
   </div>
 
   <script src="js/world.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/hp.js"></script>
 </body>
 </html>
